@@ -1,0 +1,21 @@
+# MATLAB autosave
+*.asv
+*.m~
+*.autosave
+
+# MATLAB generated files
+*.mex*
+*.p
+slprj/
+codegen/
+
+# Simulation outputs
+results/
+logs/
+
+# Simulink cache
+*.slxc
+
+# System files
+.DS_Store
+Thumbs.db
