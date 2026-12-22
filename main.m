@@ -41,6 +41,7 @@ satelliteRenderer = CubeRenderer(satellite, [1 0 0], 3e9);
 
 
 engine.initVelocity(earth, sun);
+engine.initVelocity(satellite, sun);
 
 dt = 3600;
 
