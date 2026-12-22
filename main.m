@@ -5,8 +5,9 @@ close all;
 %% Dependencies
 addpath('physics');
 addpath('rendering');
-addpath('objects');
+addpath('model');
 addpath('config');
+addpath("initialization");
 
 %% Initialization
 c = constants();
@@ -15,8 +16,10 @@ sun = createSun();
 earth = createEarth(c);
 satellite = createSatellite(c);
 
+engine = PhysicsEngine(c);
+
 %% Rendering
-figure;
+fig = figure;
 hold on;
 axis equal;
 grid on;
@@ -32,58 +35,31 @@ zlim([-1.2 1.2] * c.AU);
 
 title('Dyson Swarm Simulation');
 
-hSun = drawSun(sun);
-hEarth = drawEarth(earth);
-hSatellite = drawSatellite(satellite);
+sunRenderer = SphereRenderer(sun, [1 0.65 0], 30);
+earthRenderer = SphereRenderer(earth, [0 0 1], 1200);
+satelliteRenderer = CubeRenderer(satellite, [1 0 0], 3e9);
 
-vEarth= circularVelocity(earth, sun, c);
 
-earth.velocity = [0 vEarth 0];
-
-VSatellite = circularVelocity(satellite, sun, c);
-
-satellite.velocity=[0 VSatellite 0];
+engine.initVelocity(earth, sun);
 
 dt = 3600;
 
 dt = dt *10;
 
 bodies = {earth, satellite};
-displacement={0,0};
-hBodies = {hEarth, hSatellite};
+renderer = {sunRenderer ,earthRenderer, satelliteRenderer};
 
-while isgraphics(hEarth)
+
+while isgraphics(fig)
 
     % Physics
-
-    
-
-    for i = 1:numel(bodies)        
-        acceleration = gravitationalAcceleration(bodies{i}, sun, c);
-    
-        bodies{i}.velocity = bodies{i}.velocity + acceleration * dt;
-    
-        displacement{i} = bodies{i}.velocity * dt;
-    
-        bodies{i}.position = bodies{i}.position + displacement{i};
-    end
+    engine.step(sun, bodies, dt);
 
     % Rendering
-    for i = 1:numel(hBodies)
-
-        h = hBodies{i};
-        d = displacement{i};
-
-        if isgraphics(h, 'patch')
-            h.Vertices = h.Vertices + d;
-        else
-            h.XData = h.XData + d(1);
-            h.YData = h.YData + d(2);
-            h.ZData = h.ZData + d(3);
-        end
-
+    for i = 1:numel(renderer)
+        renderer{i}.update()
     end
-    
+
     drawnow;
     pause(0.01);
 end
