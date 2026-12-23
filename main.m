@@ -53,6 +53,7 @@ renderer = {sunRenderer ,earthRenderer, satelliteRenderer};
 
 while isgraphics(fig)
 
+
     % Physics
     engine.step(sun, bodies, dt);
 
