@@ -30,11 +30,10 @@ bodies = {earth, satellite};
 % timerPhysics = tic;
 for i = 1:N
 
-
+    if i>1
     engine.step(sun, bodies, dt);
-
+    end
     
-    results.time(i,:) = i;
     results.earth.position(i, :) = earth.position;
     results.earth.velocity(i, :) = earth.velocity;
     results.satellite.position(i, :) = satellite.position;
