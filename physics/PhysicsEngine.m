@@ -3,29 +3,24 @@ classdef PhysicsEngine < handle
     properties
 
         constants
+        integrator
 
     end
 
     methods (Access = public)
-        function obj = PhysicsEngine(c)
+        function obj = PhysicsEngine(c, dt)
             obj.constants =c;
+            obj.integrator = SemiImplicitEuler(dt);
         end
 
-        function step(obj,sun, bodies, dt)
+        function step(obj,sun, bodies)
             acceleration=zeros(numel(bodies), 3);
            
             for i = 1:numel(bodies)        
                 acceleration(i,:) = obj.gravitationalAcceleration(bodies{i}, sun);
 
             end
-            for i = 1:numel(bodies)
-
-                newVelocity = bodies{i}.velocity + acceleration(i,:) * dt;
-
-                newPosition = bodies{i}.position + newVelocity * dt;
-
-                bodies{i}.updateState(newPosition, newVelocity);
-            end
+            obj.integrator.step(bodies, acceleration);
         end
 
         function initVelocity(obj,body, centralBody)

@@ -20,7 +20,7 @@ classdef (Abstract) PhysicalBody < handle
         end
     end
 
-    methods (Access = {?PhysicsEngine})
+    methods 
 
         function updateState(obj, position, velocity)
             obj.position = position;

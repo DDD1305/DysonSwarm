@@ -3,7 +3,7 @@ clc;
 close all;
 
 %% Dependencies
-addpath('physics');
+addpath('physics', "physics/integrator");
 addpath('rendering');
 addpath('model');
 addpath('config');
@@ -12,11 +12,14 @@ addpath("initialization");
 %% Initialization
 c = constants();
 
+dt = 3600;
+dt = dt *10;
+
 sun = createSun();
 earth = createEarth(c);
 satellite = createSatellite(c);
 
-engine = PhysicsEngine(c);
+engine = PhysicsEngine(c, dt);
 
 %% Rendering
 fig = figure;
@@ -43,9 +46,7 @@ satelliteRenderer = CubeRenderer(satellite, [1 0 0], 3e9);
 engine.initVelocity(earth, sun);
 engine.initVelocity(satellite, sun);
 
-dt = 3600;
 
-dt = dt *10;
 
 bodies = {earth, satellite};
 renderer = {sunRenderer ,earthRenderer, satelliteRenderer};
@@ -55,7 +56,7 @@ while isgraphics(fig)
 
 
     % Physics
-    engine.step(sun, bodies, dt);
+    engine.step(sun, bodies);
 
     % Rendering
     for i = 1:numel(renderer)

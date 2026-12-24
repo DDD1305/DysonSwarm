@@ -9,7 +9,7 @@ sun = createSun();
 earth = createEarth(c);
 satellite = createSatellite(c);
 
-engine = PhysicsEngine(c);
+engine = PhysicsEngine(c, dt);
 
 %% Initialization Velocity
 
@@ -31,7 +31,7 @@ bodies = {earth, satellite};
 for i = 1:N
 
     if i>1
-    engine.step(sun, bodies, dt);
+    engine.step(sun, bodies);
     end
     
     results.earth.position(i, :) = earth.position;
